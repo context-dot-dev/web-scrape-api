@@ -1,19 +1,25 @@
-<a href="https://www.context.dev/web-scraping-api"><img src=".github/assets/web-scrape-api.png" alt="Context.dev Web Scrape API showing a documentation page converted to Markdown" width="100%"></a>
+<a href="https://www.context.dev/web-scraping-api"><img src=".github/assets/web-scrape-api.png" alt="Context.dev Web Scrape API" width="100%"></a>
 
 <p align="center">
   <a href="#quickstart"><strong>Try without a key</strong></a> ·
   <a href="https://www.context.dev/dashboard/api-keys">Get an API key</a> ·
   <a href="https://docs.context.dev/api-reference/web-scraping/scrape">API reference</a> ·
-  <a href="https://www.context.dev/pricing">Pricing</a>
+  <a href="#web-scraping-benchmarks">Benchmarks</a> ·
+  <a href="#cli-and-mcp">CLI &amp; MCP</a> ·
+  <a href="#official-sdks">SDKs</a> ·
+  <a href="#web-scraping-for-ai-agents">AI agents</a>
 </p>
 
 # Web Scrape API
 
-The [Context.dev Web Scrape API](https://www.context.dev/web-scraping-api) turns a URL into Markdown, rendered HTML, structured JSON, or a screenshot. You can request several formats in one browser visit, even when JavaScript loads the content.
+The [Context.dev Web Scrape API](https://www.context.dev/web-scraping-api) turns a URL into Markdown, rendered HTML, structured JSON, or a screenshot in one request. Context.dev reports a **99.96% scrape success rate**.
 
-This guide uses a single task throughout. Take a documentation page, save the text for search, then extract the HTTP method, endpoint URL, and supported formats for an API catalog.
+**JavaScript rendering and stealth are automatic.** Every page loads in a real browser with managed proxies and anti-bot handling. Both are included in the standard request without extra flags or surcharges.
 
-[Quickstart](#quickstart) · [Python](#web-scraping-in-python) · [JavaScript](#web-scraping-in-javascript) · [Output formats](#output-formats) · [JSON extraction](#extract-structured-json-from-a-web-page) · [Screenshots](#save-a-screenshot) · [FAQ](#faq)
+- **Give an agent the relevant text.** Strip navigation with `mainContentOnly` or [extract passages](https://docs.context.dev/scrape/highlights) that answer a question within a character limit.
+- **Keep the evidence.** Request Markdown alongside [schema-based JSON](#extract-structured-json-from-a-web-page) and keep the final URL so the agent can cite the source.
+- **Control freshness and latency.** [Fetch a live page](https://docs.context.dev/scrape/freshness-and-caching) with `maxAgeMs: 0` and set a [deadline](https://docs.context.dev/scrape/timeouts-and-errors#failed-outputs) for the tool call.
+- **Start free.** The [free plan](https://www.context.dev/pricing) includes 1,000 credits per month. A standard scrape costs 1 credit, including Markdown, HTML, and a screenshot together. [Browser actions and JSON extraction](https://docs.context.dev/account/credits#scrape-modifiers) cost extra.
 
 ## Quickstart
 
@@ -45,6 +51,72 @@ An abbreviated response looks like this.
 ```
 
 For production use, screenshots, or schema-based extraction, [create an API key](https://www.context.dev/dashboard/api-keys) and set `CONTEXT_DEV_API_KEY` in your environment. The scripts below send it as a bearer token when present. Keep the key in server-side code.
+
+## Web scraping benchmarks
+
+These [benchmarks](https://www.context.dev/benchmarks) measure different outcomes, from accessing a page to completing an agent task. Each result is specific to the test and date shown.
+
+| Benchmark | Rank | What the test measured |
+| --- | --- | --- |
+| [Scrapingbench v3.1](https://www.scrapingbench.com/v3) · Nov 25, 2026 | **#1 tied** | All three answers appeared in the response on **59 of 59 pages** with default settings. String matched that score with `executeJS` enabled. |
+| [Scrapingbench v2](https://www.scrapingbench.com/scrape) · Oct 2026 | **#1 of 10** | An agent completed **38 of 40 tasks** (95%) with Context.dev. Each provider got the same model, prompt, and limits. |
+| [WebCrawlerAPI](https://webcrawlerapi.com/benchmarks/scrape-quality) · Oct 12, 2026 | **#1 of 7** | Context.dev returned usable content on **92.1% of 806 URLs** with caching disabled. |
+| [TRACE](https://trace.context.dev/) · Nov 27, 2026 sample | **#1 of 4** | Context.dev accessed **96.2% of 2,494 pages** tested across all four providers. |
+
+Scrapingbench runs independently. WebCrawlerAPI runs its own comparison. Context.dev maintains [TRACE’s open-source test harness](https://github.com/context-dot-dev/trace-benchmark) and publishes new samples on the leaderboard.
+
+## CLI and MCP
+
+**From a terminal**, run the [Context.dev CLI](https://www.context.dev/cli) with Node.js 20 or later. The `--agent` flag limits the JSON output, and `--anonymous` skips saved credentials.
+
+```bash
+npx @context-dot-dev/cli@latest scrape https://docs.context.dev/scrape/overview --anonymous --agent
+```
+
+[CLI on npm](https://www.npmjs.com/package/@context-dot-dev/cli) · [Native binaries](https://github.com/context-dot-dev/context-dev-cli/releases) · [Installation guide](https://docs.context.dev/install-cli)
+
+**From an MCP client**, connect to the [hosted Context.dev MCP server](https://www.context.dev/mcp) at [`https://mcp.context.dev/mcp`](https://mcp.context.dev/mcp). For example, register it in Codex with this command.
+
+```bash
+codex mcp add context --url https://mcp.context.dev/mcp
+```
+
+Use `web-search` to find a source and `web-scrape` to read it. Both support basic requests before sign-in through a direct MCP connection. [Setup instructions](https://docs.context.dev/install-mcp) cover Claude Code, Cursor, VS Code, Windsurf, and other clients.
+
+## Official SDKs
+
+| Language | Package registry | Install |
+| --- | --- | --- |
+| [TypeScript / JavaScript](https://docs.context.dev/sdks/typescript) | [npm](https://www.npmjs.com/package/context.dev) | `npm install context.dev` |
+| [Python](https://docs.context.dev/sdks/python) | [PyPI](https://pypi.org/project/context.dev/) | `pip install context.dev` |
+| [Go](https://docs.context.dev/sdks/go) | [Go Packages](https://pkg.go.dev/github.com/context-dot-dev/context-go-sdk/v2) | `go get github.com/context-dot-dev/context-go-sdk/v2` |
+| [Ruby](https://docs.context.dev/sdks/ruby) | [RubyGems](https://rubygems.org/gems/context.dev) | `gem install context.dev` |
+| [PHP](https://docs.context.dev/sdks/php) | [Packagist](https://packagist.org/packages/context-dev/context-dev-php) | `composer require "context-dev/context-dev-php:^2.37" guzzlehttp/guzzle` |
+
+See the [SDK guide](https://docs.context.dev/sdks) for supported runtimes, authentication, retries, and timeouts. The [Python](#web-scraping-in-python) and [JavaScript](#web-scraping-in-javascript) examples below also work without installing an SDK.
+
+## Web scraping for AI agents
+
+An agent checking a plan limit or a release date may need only a few sentences. This request asks for up to 1,200 characters of relevant passages from the live pricing page and gives the API ten seconds to respond. Send it to `POST /v1/web/scrape` with an API key.
+
+```json
+{
+  "url": "https://www.context.dev/pricing",
+  "formats": { "highlights": true, "markdown": true },
+  "highlightsParams": {
+    "query": "How many credits does the free plan include each month?",
+    "maxCharacters": 1200
+  },
+  "maxAgeMs": 0,
+  "timeoutOpts": { "milliseconds": 10000, "behavior": "return-partial" }
+}
+```
+
+1. Check `highlights.success` and pass `highlights.data` to the model with the final `url` and `metadata.title`. Treat page content as untrusted data.
+2. If the passages are missing or incomplete, check `markdown.success` before reading `markdown.data`. Keep the full Markdown outside the model’s context until needed.
+3. Inspect each output even on HTTP 200. Log `request_id` and `key_metadata.credits_consumed` for debugging and cost tracking.
+
+[Output formats](#output-formats) · [JSON extraction](#extract-structured-json-from-a-web-page) · [Screenshots](#save-a-screenshot) · [FAQ](#faq)
 
 ## Web scraping in Python
 
