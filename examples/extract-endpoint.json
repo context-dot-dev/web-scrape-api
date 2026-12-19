@@ -1,0 +1,17 @@
+{
+  "url": "https://docs.context.dev/api-reference/web-scraping/scrape",
+  "formats": { "json": true, "markdown": true },
+  "jsonParams": {
+    "instructions": "Use the primary endpoint documented on this page. Take the full URL from the request example. Include only the boolean keys under formats, in documentation order.",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "method": { "type": "string" },
+        "url": { "type": "string" },
+        "formats": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["method", "url", "formats"],
+      "additionalProperties": false
+    }
+  }
+}
