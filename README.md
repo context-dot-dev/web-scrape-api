@@ -1,4 +1,4 @@
-<a href="https://www.context.dev/web-scraping-api"><img src=".github/assets/web-scrape-api.png" alt="Context.dev Web Scrape API" width="100%"></a>
+<a href="https://www.context.dev/web-scraping-api"><img src=".github/assets/web-scrape-api-dithered-d3cacf7e.png" alt="Context.dev Web Scrape API — pixel cursor over a dithered blue globe" width="100%"></a>
 
 <p align="center">
   <a href="#quickstart"><strong>Try without a key</strong></a> ·
